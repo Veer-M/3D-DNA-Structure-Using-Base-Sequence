@@ -1,0 +1,18 @@
+random notes to self
+
+using dinucleotide step parameters (twist roll tilt shift slide rise) to build up 3d coords step by step, kind of like how 3dna/curves+ approach it but way simplified and by hand. table values are approximate, pulled together from a few papers i skimmed, not exact
+
+rotation matrix stuff was annoying, did rz * ry * rx instead of a proper combined step rotation matrix, its probably not textbook correct but the structure comes out looking like a helix so good enough for this
+
+curvature calc is just angle between consecutive step vectors, nothing fancy
+
+the "predictive model" part is honestly pretty weak, the features are literally base composition in a window and the targets are curvature i already calculated from those same coordinates so its somewhat circular, not a real independent prediction. more of a "does the pipeline run end to end" test than an actual working predictor. if i revisit this the right move is to get real experimental structure data (like from PDB) and train against actual measured bend angles instead of self generated ones
+
+used bubble sort for the ranking at the end which is obviously bad for anything bigger than a toy sequence, just didnt bother swapping to std::sort
+
+things I'd fix with more time:
+- real training data instead of circular targets
+- better step matrix math, should use proper step frame convention
+- clean up the pdb writer, alignment is probably wrong for real pdb parsers
+- vectorize instead of nested loops everywhere, its slow on long sequences
+- maybe add support for multi-fasta files instead of just first sequence

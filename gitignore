@@ -1,0 +1,6 @@
+dna3d
+*.o
+output_coords.xyz
+output_structure.pdb
+predictions.txt
+.DS_Store
